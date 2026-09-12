@@ -22,7 +22,8 @@
     "PersistenceAccesssor",
     "PlayerListTpTracker",
     "PlayerTpTracker",
-    "Portal"
+    "Portal",
+    "Sable_DimThread_LoadPatch"
   ],
   "client": [
   ],

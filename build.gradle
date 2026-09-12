@@ -119,6 +119,7 @@ dependencies {
     implementation files("run/mods/advancedweather-0.1.2.jar")
     implementation files("run/mods/coreprotectneo-1.0.jar")
     implementation files("run/mods/lootr-neoforge-1.21.1-1.11.37.122.jar")
+    implementation files("run/mods/sable-neoforge-1.21.1-2.0.3.jar")
 
     //for advanced weather mixin
     implementation("com.tterrag.registrate:Registrate:${registrate_version}")
