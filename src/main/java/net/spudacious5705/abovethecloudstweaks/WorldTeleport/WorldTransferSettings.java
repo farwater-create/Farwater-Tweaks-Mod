@@ -50,7 +50,7 @@ public record WorldTransferSettings(
 
     public static WorldTransferSettings End = new WorldTransferSettings(
             Integer.MAX_VALUE, new Portals.RescuePortal(512, Level.END),
-            8, EndFallPortal,
+            -16, EndFallPortal,
             "END", 0);
 
     public static WorldTransferSettings Overworld = new WorldTransferSettings(
