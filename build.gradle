@@ -111,6 +111,7 @@ dependencies {
     // Example mod dependency using a file as dependency
     implementation files("run/mods/Paraglider-neoforge-21.1.5.jar")
     implementation files("run/mods/L_Ender's Cataclysm 1.21.1-3.27.jar")
+    implementation files("run/mods/cataclysm_dimension-neoforge1.21.1-1.6.2.jar")
     implementation files("run/mods/brazil_legends-1.7.0-neoforge-1.21.1.jar")
     implementation files("run/mods/IllagerInvasion-v21.1.6-1.21.1-NeoForge.jar")
     implementation files("run/mods/geckolib-neoforge-1.21.1-4.8.4.jar")
@@ -120,6 +121,7 @@ dependencies {
     implementation files("run/mods/coreprotectneo-1.0.jar")
     implementation files("run/mods/lootr-neoforge-1.21.1-1.11.37.122.jar")
     implementation files("run/mods/sable-neoforge-1.21.1-2.0.3.jar")
+    implementation files("run/mods/sable-companion-common-1.21.1-1.6.0.jar")
 
     //for advanced weather mixin
     implementation("com.tterrag.registrate:Registrate:${registrate_version}")

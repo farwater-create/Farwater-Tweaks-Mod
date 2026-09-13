@@ -6,6 +6,7 @@
   "mixins": [
     "AdvancedWeatherFix",
     "AlexMurmur",
+    "CataclysmEyeUse",
     "CatagoryDespawnDistModifier",
     "CoreProtect_Lootr_StackOverflowFix",
     "Despawn",

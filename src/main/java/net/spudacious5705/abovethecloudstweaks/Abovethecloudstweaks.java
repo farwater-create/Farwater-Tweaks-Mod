@@ -1,11 +1,18 @@
 package net.spudacious5705.abovethecloudstweaks;
 
 
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.DynamicOps;
+import com.mojang.serialization.codecs.PrimitiveCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -40,6 +47,8 @@ import org.jetbrains.annotations.NotNull;
 import java.util.function.Supplier;
 
 import static net.neoforged.neoforge.client.gui.VanillaGuiLayers.CAMERA_OVERLAYS;
+import static net.spudacious5705.abovethecloudstweaks.ATCTCommands.DISALLOWED_DIMENSIONS;
+import static net.spudacious5705.abovethecloudstweaks.WorldTeleport.WorldTransferSettings.LevelOverworld2;
 
 @Mod(Abovethecloudstweaks.MODID)
 public class Abovethecloudstweaks {
@@ -108,6 +117,23 @@ public class Abovethecloudstweaks {
             "home_world",
             () -> AttachmentType.builder(() -> false)
                     .serialize(Codec.BOOL)
+                    .copyOnDeath()
+                    .build()
+    );
+    public record pos(double x, double y, double z, ResourceKey<Level> dimension){
+        public static final Codec<pos> CODEC = RecordCodecBuilder.create(instance ->
+        instance.group(
+            Codec.DOUBLE.fieldOf("x").forGetter(pos::x),
+            Codec.DOUBLE.fieldOf("y").forGetter(pos::y),
+            Codec.DOUBLE.fieldOf("z").forGetter(pos::z),
+            Level.RESOURCE_KEY_CODEC.fieldOf("dim").forGetter(pos::dimension)
+        ).apply(instance, pos::new)
+    );
+    }
+    public static final Supplier<AttachmentType<pos>> PLAYER_RETURN_POINT = PLAYER_ATTACHMENTS.register(
+            "return_point",
+            () -> AttachmentType.builder(() -> new pos(0, 185, -10, LevelOverworld2))
+                    .serialize(pos.CODEC)
                     .copyOnDeath()
                     .build()
     );
@@ -226,7 +252,7 @@ public class Abovethecloudstweaks {
 
     public static ServerLevel getHomeOverworld(ServerPlayer player){
         boolean homeWorld = player.getData(PLAYER_HOME_WORLD);
-        ResourceKey<Level> targDim = homeWorld ? WorldTransferSettings.LevelOverworld2 : Level.OVERWORLD;
+        ResourceKey<Level> targDim = homeWorld ? LevelOverworld2 : Level.OVERWORLD;
         return player.server.getLevel(targDim);
     }
 
@@ -235,15 +261,33 @@ public class Abovethecloudstweaks {
         player.setData(PLAYER_HOME_WORLD, homeWorld);
     }
 
+    public static void setHomeOverworld(ServerPlayer player, boolean isOW2){
+        player.setData(PLAYER_HOME_WORLD, isOW2);
+    }
+
+    public static void setReturnPoint(ServerPlayer player){
+        ResourceKey<Level> currentDimension = player.serverLevel().dimension();
+        if (!DISALLOWED_DIMENSIONS.contains(currentDimension)) {
+            //cant return to a boss dimension
+            return;
+        }
+        pos p = new pos(player.getX(), player.getY(), player.getZ(), currentDimension);
+        player.setData(PLAYER_RETURN_POINT, p);
+    }
+
+    public static pos getReturnPoint(ServerPlayer player){
+        return player.getData(PLAYER_RETURN_POINT);
+    }
+
         @SubscribeEvent
     public static void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             boolean hasJoinedBefore = player.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)) > 0;
 
-            switchHomeOverworld(player);
+            setHomeOverworld(player, true);
 
             if (!hasJoinedBefore) {
-                ServerLevel targetLevel = player.getServer().getLevel(WorldTransferSettings.LevelOverworld2);
+                ServerLevel targetLevel = player.getServer().getLevel(LevelOverworld2);
 
                 if (targetLevel != null) {
                     player.teleportTo(targetLevel, 0, 185, -10, player.getYRot(), player.getXRot());

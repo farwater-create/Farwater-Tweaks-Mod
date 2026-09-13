@@ -17,9 +17,11 @@ import net.spudacious5705.abovethecloudstweaks.WorldTeleport.WorldTransferSettin
 
 import java.util.Set;
 
+import static net.spudacious5705.abovethecloudstweaks.WorldTeleport.WorldTransferSettings.LevelOverworld2;
+
 @EventBusSubscriber(modid = Abovethecloudstweaks.MODID)
 public class ATCTCommands {
-    private static final Set<ResourceKey<Level>> DISALLOWED_DIMENSIONS = Set.of(
+    public static final Set<ResourceKey<Level>> DISALLOWED_DIMENSIONS = Set.of(
             Level.OVERWORLD,
             Level.NETHER,
             Level.END,
@@ -27,7 +29,7 @@ public class ATCTCommands {
             WorldTransferSettings.LevelOverworld2
     );
 
-    private static final Set<ResourceKey<Level>> OVERWORLD_DIMENSIONS = Set.of(
+    public static final Set<ResourceKey<Level>> OVERWORLD_DIMENSIONS = Set.of(
             Level.OVERWORLD,
             WorldTransferSettings.LevelOverworld2
     );
@@ -87,23 +89,19 @@ public class ATCTCommands {
                 return 0;
             }
 
-            ResourceKey<Level> respawnDimension = player.getRespawnDimension();
-            ServerLevel targetLevel = player.server.getLevel(respawnDimension);
+            Abovethecloudstweaks.pos returnPoint = Abovethecloudstweaks.getReturnPoint(player);
+
+            ServerLevel targetLevel = player.server.getLevel(returnPoint.dimension());
             if (targetLevel == null) {
                 source.sendFailure(Component.literal("Your respawn dimension is unavailable."));
                 return 0;
             }
 
-            BlockPos respawnPos = player.getRespawnPosition();
-            if (respawnPos == null) {
-                respawnPos = targetLevel.getSharedSpawnPos();
-            }
-
             player.teleportTo(
                     targetLevel,
-                    respawnPos.getX() + 0.5D,
-                    respawnPos.getY() + 0.1D,
-                    respawnPos.getZ() + 0.5D,
+                    returnPoint.x(),
+                    returnPoint.y(),
+                    returnPoint.z(),
                     player.getYRot(),
                     player.getXRot()
             );
@@ -153,13 +151,14 @@ public class ATCTCommands {
                 return 0;
             }
 
-            Abovethecloudstweaks.switchHomeOverworld(player);
-
             ResourceKey<Level> currentDimension = player.serverLevel().dimension();
             if (!OVERWORLD_DIMENSIONS.contains(currentDimension)) {
+                Abovethecloudstweaks.switchHomeOverworld(player);
                 source.sendSuccess(() -> Component.literal("Home Overworld Switched! \n   Can only teleport whilst in an Overworld"), false);
                 return 1;
             }
+
+            Abovethecloudstweaks.setHomeOverworld(player, currentDimension != LevelOverworld2);
 
             WorldTransferSettings.switchOverworlds(player);
 
