@@ -12,10 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
-import org.spongepowered.asm.mixin.Final;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.*;
 
 @Mixin(LevelPlot.class)
 public class Sable_DimThread_LoadPatch {
@@ -67,9 +64,11 @@ public class Sable_DimThread_LoadPatch {
                 }
             }
         } catch (Exception e) {
-            LogUtils.getLogger().error("Caught exception. Ask Spud: \n", e);
+            LogUtils.getLogger().error("Caught a sable BE tick exception. Ask Spud. Count: " + ++aboveTheCloudsTweaks$counter);
         }
 
     }
+    @Unique
+    private static int aboveTheCloudsTweaks$counter = 0;
 
 }
