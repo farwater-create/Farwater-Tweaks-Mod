@@ -10,7 +10,7 @@ import java.util.function.Supplier;
 public class VillagerEvilPool {
     static final Random random = new Random(2026);
     public static EntityType<? extends Mob> getRandomPillager(){
-        return options.get(random.nextInt(6)).get();
+        return options.get(random.nextInt(2)).get();
     }
     static final List<Supplier<EntityType<? extends Mob>>> options = List.of(
             () -> EntityType.PILLAGER,
