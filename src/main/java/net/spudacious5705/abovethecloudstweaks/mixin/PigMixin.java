@@ -14,7 +14,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import static net.minecraft.world.entity.AgeableMob.getSpeedUpSecondsWhenFeeding;
 
 @Mixin(Pig.class)
 public abstract class PigMixin {
