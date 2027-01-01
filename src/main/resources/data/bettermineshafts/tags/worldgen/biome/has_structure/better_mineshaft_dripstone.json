@@ -1,9 +1,0 @@
-{
-  "replace": true,
-  "values": [
-    {
-      "id": "ddu:dripstone_caves_copy",
-      "required": false
-    }
-  ]
-}

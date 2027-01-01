@@ -1,5 +1,6 @@
 package net.spudacious5705.abovethecloudstweaks.mixin;
 
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,4 +22,17 @@ public class Elytra {
         ci.setReturnValue(false);
         ci.cancel();
     }
+
+    @Inject(
+            method = "getEquipmentSlot",
+            at = @At("HEAD"),
+            cancellable = true
+    )
+    private static void equipWrong(
+            CallbackInfoReturnable<EquipmentSlot> cir
+    ) {
+        cir.setReturnValue(EquipmentSlot.MAINHAND);
+        cir.cancel();
+    }
+
 }

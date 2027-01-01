@@ -20,7 +20,7 @@ public class GitCommands {
 
     static int resetKubeJs(CommandContext<CommandSourceStack> context) {
         runShCommand(context.getSource(), "./kubejs",
-                new String[]{"rm -rf ./* ./.*", "git clone https://github.com/farwater-create/s11-kubejs"},
+                new String[]{"rm -rf ./* ./.*", "git clone " + Config.GITHUB_LINK},
                 "§eRefreshing Git Kubejs...","[Git Clone] ");
         return 1;
     }
