@@ -9,6 +9,7 @@
     "CowMixin",
     "Despawn",
     "Elytra",
+    "GhastDespawnSkip",
     "MakeVillagersEvil",
     "PersistenceAccesssor",
     "PigMixin",
