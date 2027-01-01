@@ -1,4 +1,4 @@
-package net.spudacious5705.abovethecloudstweaks;
+package net.spudacious5705.farwatertweaks;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;

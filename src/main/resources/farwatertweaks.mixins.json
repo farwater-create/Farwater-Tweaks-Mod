@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "net.spudacious5705.abovethecloudstweaks.mixin",
+  "package": "net.spudacious5705.farwatertweaks.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "CatagoryDespawnDistModifier",

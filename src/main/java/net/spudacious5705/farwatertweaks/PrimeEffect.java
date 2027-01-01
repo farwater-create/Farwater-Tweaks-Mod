@@ -1,4 +1,4 @@
-package net.spudacious5705.abovethecloudstweaks;
+package net.spudacious5705.farwatertweaks;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;

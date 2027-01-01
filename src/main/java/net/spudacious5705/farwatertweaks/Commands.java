@@ -1,9 +1,8 @@
-package net.spudacious5705.abovethecloudstweaks;
+package net.spudacious5705.farwatertweaks;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
 
 import net.minecraft.network.chat.Component;
 
@@ -16,31 +15,31 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 
-@EventBusSubscriber(modid = Abovethecloudstweaks.MODID)
-public class ATCTCommands {
+@EventBusSubscriber(modid = FarwaterTweaks.MODID)
+public class Commands {
 
 
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
 
         event.getDispatcher().register(
-                Commands.literal("spawn")
+                net.minecraft.commands.Commands.literal("spawn")
                         .executes(ToHub)
         );
 
         event.getDispatcher().register(
-        Commands.literal("git")
+        net.minecraft.commands.Commands.literal("git")
                 .requires(source -> source.hasPermission(4)) // Require OP level 4
 
-                .then(Commands.literal("pull")
-                        .then(Commands.literal("kubejs")
+                .then(net.minecraft.commands.Commands.literal("pull")
+                        .then(net.minecraft.commands.Commands.literal("kubejs")
                                 .executes(GitCommands::pullKubeJs))
                         /*.then(Commands.literal("config")
                                 .executes(GitCommands::pullConfig))*/
                 )
 
-                .then(Commands.literal("hardReset")
-                        .then(Commands.literal("kubejs")
+                .then(net.minecraft.commands.Commands.literal("hardReset")
+                        .then(net.minecraft.commands.Commands.literal("kubejs")
                                 .executes(GitCommands::resetKubeJs))
                         /*.then(Commands.literal("config")
                                 .executes(GitCommands::resetConfig))*/

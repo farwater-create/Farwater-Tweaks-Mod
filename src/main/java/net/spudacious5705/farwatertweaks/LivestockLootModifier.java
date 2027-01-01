@@ -1,4 +1,4 @@
-package net.spudacious5705.abovethecloudstweaks;
+package net.spudacious5705.farwatertweaks;
 
 
 import com.mojang.serialization.MapCodec;
@@ -34,7 +34,7 @@ public class LivestockLootModifier extends LootModifier {
             return generatedLoot;
         }
 
-        int weight = entity.getData(Abovethecloudstweaks.WEIGHT) -1;
+        int weight = entity.getData(FarwaterTweaks.WEIGHT) -1;
         if (weight <= 0) {
             return generatedLoot;
         }

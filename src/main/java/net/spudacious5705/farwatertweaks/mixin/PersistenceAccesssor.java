@@ -1,4 +1,4 @@
-package net.spudacious5705.abovethecloudstweaks.mixin;
+package net.spudacious5705.farwatertweaks.mixin;
 
 import net.minecraft.world.entity.Mob;
 import org.spongepowered.asm.mixin.Mixin;

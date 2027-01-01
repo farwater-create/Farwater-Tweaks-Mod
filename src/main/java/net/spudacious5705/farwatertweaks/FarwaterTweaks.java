@@ -1,4 +1,4 @@
-package net.spudacious5705.abovethecloudstweaks;
+package net.spudacious5705.farwatertweaks;
 
 
 import com.mojang.serialization.Codec;
@@ -19,10 +19,10 @@ import org.jetbrains.annotations.NotNull;
 import java.util.function.Supplier;
 
 
-@Mod(Abovethecloudstweaks.MODID)
-public class Abovethecloudstweaks {
+@Mod(FarwaterTweaks.MODID)
+public class FarwaterTweaks {
 
-    public static final String MODID = "abovethecloudstweaks";
+    public static final String MODID = "farwatertweaks";
 
     public static ResourceLocation id(@NotNull String path) {
         return ResourceLocation.fromNamespaceAndPath(MODID, path);
@@ -69,7 +69,7 @@ public class Abovethecloudstweaks {
     public static final Supplier<MapCodec<? extends IGlobalLootModifier>> WEIGHT_MULTIPLIER =
         LOOT_MODIFIER_SERIALIZERS.register("weight_multiplier", () -> LivestockLootModifier.CODEC);
 
-    public Abovethecloudstweaks(IEventBus modEventBus, ModContainer modContainer) {
+    public FarwaterTweaks(IEventBus modEventBus, ModContainer modContainer) {
 
         MOB_EFFECTS.register(modEventBus);
 

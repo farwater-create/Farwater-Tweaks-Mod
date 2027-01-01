@@ -1,9 +1,9 @@
-package net.spudacious5705.abovethecloudstweaks.mixin;
+package net.spudacious5705.farwatertweaks.mixin;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.npc.Villager;
-import net.spudacious5705.abovethecloudstweaks.VillagerEvilPool;
+import net.spudacious5705.farwatertweaks.VillagerEvilPool;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;

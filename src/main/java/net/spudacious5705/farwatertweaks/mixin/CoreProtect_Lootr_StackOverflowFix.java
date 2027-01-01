@@ -1,4 +1,4 @@
-package net.spudacious5705.abovethecloudstweaks.mixin;
+package net.spudacious5705.farwatertweaks.mixin;
 
 import TheAmirtini.coreprotectneo.container.ContainerChangeTracker;
 import net.minecraft.server.level.ServerPlayer;

@@ -1,4 +1,4 @@
-package net.spudacious5705.abovethecloudstweaks.mixin;
+package net.spudacious5705.farwatertweaks.mixin;
 
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ElytraItem;

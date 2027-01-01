@@ -1,4 +1,4 @@
-package net.spudacious5705.abovethecloudstweaks;
+package net.spudacious5705.farwatertweaks;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -13,7 +13,7 @@ import snownee.jade.api.config.IPluginConfig;
 public enum LivestockJadeProvider implements IEntityComponentProvider, IServerDataProvider<EntityAccessor> {
     INSTANCE;
 
-    public static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(Abovethecloudstweaks.MODID, "livestock_status");
+    public static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(FarwaterTweaks.MODID, "livestock_status");
 
     @Override
     public ResourceLocation getUid() {
@@ -25,9 +25,9 @@ public enum LivestockJadeProvider implements IEntityComponentProvider, IServerDa
     public void appendServerData(CompoundTag data, EntityAccessor accessor) {
         if (accessor.getEntity() instanceof Animal animal) {// check for cow/pig/sheep already done
 
-            if(animal.getData(Abovethecloudstweaks.IS_TAME)){
-                data.putInt("hunger", animal.getData(Abovethecloudstweaks.HUNGER));
-                data.putInt("weight", animal.getData(Abovethecloudstweaks.WEIGHT));
+            if(animal.getData(FarwaterTweaks.IS_TAME)){
+                data.putInt("hunger", animal.getData(FarwaterTweaks.HUNGER));
+                data.putInt("weight", animal.getData(FarwaterTweaks.WEIGHT));
                 data.putInt("maxweight", Config.LIVESTOCK_MAX_WEIGHT);
             }
 
